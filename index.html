@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Timetable</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 100 100"><path d="M50 8l11 27 29 2-22 19 7 28-25-15-25 15 7-28-22-19 29-2z" fill="#f7eaa0" stroke="#e8a1bd" stroke-width="7" stroke-linejoin="round"/></symbol>
+    <symbol id="heart" viewBox="0 0 100 100"><path d="M50 88C20 66 8 48 8 32 8 18 19 10 31 10c9 0 15 5 19 12 4-7 10-12 19-12 12 0 23 8 23 22 0 16-12 34-42 56z" fill="#f4b4c9" stroke="#e993b0" stroke-width="5"/></symbol>
+    <symbol id="flower" viewBox="0 0 100 100"><g fill="#f8ecc0" stroke="#e4d29a" stroke-width="2"><ellipse cx="50" cy="22" rx="17" ry="22"/><ellipse cx="50" cy="22" rx="17" ry="22" transform="rotate(72 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="22" transform="rotate(144 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="22" transform="rotate(216 50 50)"/><ellipse cx="50" cy="22" rx="17" ry="22" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#d9475f"/><circle cx="50" cy="50" r="4" fill="#f2a24a"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="clip" aria-hidden="true"></div>
+  <div class="sheet"><main class="paper" id="paper">
+
+    <h1>Year 3 AI Timetable</h1>
+    <p class="sub">London Metropolitan University</p>
+
+    <div class="tabs" role="tablist" aria-label="Days of the week" id="tabs"></div>
+    <div id="panel" role="tabpanel" aria-live="polite"></div>
+  </main></div>
+    <svg class="deco d-star1" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="deco d-flower1" aria-hidden="true"><use href="#flower"/></svg>
+    <svg class="deco d-heart1" aria-hidden="true"><use href="#heart"/></svg>
+    <svg class="deco d-heart2" aria-hidden="true"><use href="#heart"/></svg>
+    <svg class="deco d-flower2" aria-hidden="true"><use href="#flower"/></svg>
+    <svg class="deco d-star2" aria-hidden="true"><use href="#star"/></svg>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
