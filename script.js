@@ -2,6 +2,7 @@ const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturda
 const SHORT=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const CLASSES=[
  {d:1,s:"08:30",e:"10:30",type:"Workshop",code:"CU6051NI",title:"Artificial Intelligence",lec:"Mr. Roshan Shrestha",group:"AI2",block:"Skill",room:"Lab 08 - Roshan Shrestha"},
+ {d:1,s:"11:00",e:"13:00",type:"FYP",title:"FYP Class",block:"London",room:"SR - 04 - Tower of London",fyp:true},
  {d:2,s:"06:30",e:"08:30",type:"Workshop",code:"CC6057NI",title:"Applied Machine Learning",lec:"Mr. Mahotsav Bhattarai",group:"AI2",block:"London",room:"SR 01 - Tower Bridge"},
  {d:3,s:"06:30",e:"08:30",type:"Workshop",code:"CT6008NI",title:"Big Data and Data Mining",lec:"Ms. Labbi Karmacharya",group:"AI2",block:"Skill",room:"Lab 10 - Jeevan Khatiwada"},
  {d:4,s:"08:00",e:"09:30",type:"Lecture",code:"CC6057NI",title:"Applied Machine Learning",lec:"Mr. Mahotsav Bhattarai",group:"AI1+AI2+AI3",block:"Alumni",room:"LT 05 - Amir Khadka"},
@@ -46,10 +47,11 @@ function render(){
     list.forEach((c,i)=>{
       const live=isToday&&nowM>=mins(c.s)&&nowM<mins(c.e);
       const nxt=isToday&&i===nextIdx&&!list.some(x=>nowM>=mins(x.s)&&nowM<mins(x.e));
+      const meta=[["Lecturer",c.lec],["Room",c.room],["Block",c.block],["Group",c.group]].filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
       h+=`<article class="card ${c.type==='Lecture'?'lec':''}${live?' now':''}">${live?'<span class="tag">happening now</span>':nxt?'<span class="tag">up next</span>':''}
-        <div class="time"><span>${fmt(c.s)} – ${fmt(c.e)}</span><span class="pills"><span class="type">${esc(c.type)}</span>${c.internship?'<span class="type intern">Internship</span>':''}</span></div>
-        <div class="title">${esc(c.title)}</div><div class="code">${esc(c.code)}</div>
-        <dl class="meta"><dt>Lecturer</dt><dd>${esc(c.lec)}</dd><dt>Room</dt><dd>${esc(c.room)}</dd><dt>Block</dt><dd>${esc(c.block)}</dd><dt>Group</dt><dd>${esc(c.group)}</dd></dl></article>`;
+        <div class="time"><span>${fmt(c.s)} – ${fmt(c.e)}</span><span class="pills"><span class="type">${esc(c.type)}</span>${c.internship?'<span class="type intern">Internship</span>':''}${c.fyp?'<span class="type fyp">FYP</span>':''}</span></div>
+        <div class="title">${esc(c.title)}</div>${c.code?`<div class="code">${esc(c.code)}</div>`:""}
+        ${meta?`<dl class="meta">${meta}</dl>`:""}</article>`;
     });
   }
   panel.innerHTML=h;
