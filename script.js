@@ -6,7 +6,12 @@ const CLASSES=[
  {d:3,s:"06:30",e:"08:30",type:"Workshop",code:"CT6008NI",title:"Big Data and Data Mining",lec:"Ms. Labbi Karmacharya",group:"AI2",block:"Skill",room:"Lab 10 - Jeevan Khatiwada"},
  {d:4,s:"08:00",e:"09:30",type:"Lecture",code:"CC6057NI",title:"Applied Machine Learning",lec:"Mr. Mahotsav Bhattarai",group:"AI1+AI2+AI3",block:"Alumni",room:"LT 05 - Amir Khadka"},
  {d:4,s:"09:30",e:"11:00",type:"Lecture",code:"CU6051NI",title:"Artificial Intelligence",lec:"Mr. Roshan Shrestha",group:"AI1+AI2+AI3",block:"Alumni",room:"LT 06 - Chhitesh Lal Shrestha"},
- {d:5,s:"06:30",e:"08:00",type:"Lecture",code:"CT6008NI",title:"Big Data and Data Mining",lec:"Ms. Labbi Karmacharya",group:"AI1+AI2+AI3+AI4+AI5+AI6",block:"Kumari",room:"Hall - 02"}
+ {d:5,s:"06:30",e:"08:00",type:"Lecture",code:"CT6008NI",title:"Big Data and Data Mining",lec:"Ms. Labbi Karmacharya",group:"AI1+AI2+AI3+AI4+AI5+AI6",block:"Kumari",room:"Hall - 02"},
+ {d:0,s:"09:00",e:"11:00",type:"Workshop",code:"CS5003NI",title:"Data Structure and Specialist Programming",lec:"Mr. Sudip Dahal",group:"AI3",block:"Skill",room:"Lab 11 - Suvan Thapa Magar",internship:true},
+ {d:2,s:"12:30",e:"14:00",type:"Lecture",code:"CS5003NI",title:"Data Structure and Specialist Programming",lec:"Mr. Sudip Dahal",group:"AI6+AI7+AI8+AI9",block:"Alumni",room:"LT 04 - Tridev Gurung",internship:true},
+ {d:4,s:"11:00",e:"12:00",type:"Tutorial",code:"CS5003NI",title:"Data Structure and Specialist Programming",lec:"Mr. Sudip Dahal",group:"AI3",block:"Skill",room:"TR 14 - Prashidika Tiwari",internship:true},
+ {d:5,s:"09:30",e:"10:30",type:"Tutorial",code:"CS5003NI",title:"Data Structure and Specialist Programming",lec:"Mr. Sudip Dahal",group:"AI1",block:"Skill",room:"TR 16 - Prashraya Thapa",internship:true},
+ {d:5,s:"12:00",e:"13:00",type:"Tutorial",code:"CS5003NI",title:"Data Structure and Specialist Programming",lec:"Mr. Nishan Poudel",group:"AI7",block:"Nepal",room:"TR 04 - Lumbini",internship:true}
 ];
 const tabsEl=document.getElementById("tabs"),panel=document.getElementById("panel");
 const today=new Date().getDay();
@@ -42,7 +47,7 @@ function render(){
       const live=isToday&&nowM>=mins(c.s)&&nowM<mins(c.e);
       const nxt=isToday&&i===nextIdx&&!list.some(x=>nowM>=mins(x.s)&&nowM<mins(x.e));
       h+=`<article class="card ${c.type==='Lecture'?'lec':''}${live?' now':''}">${live?'<span class="tag">happening now</span>':nxt?'<span class="tag">up next</span>':''}
-        <div class="time"><span>${fmt(c.s)} – ${fmt(c.e)}</span><span class="type">${esc(c.type)}</span></div>
+        <div class="time"><span>${fmt(c.s)} – ${fmt(c.e)}</span><span class="pills"><span class="type">${esc(c.type)}</span>${c.internship?'<span class="type intern">Internship</span>':''}</span></div>
         <div class="title">${esc(c.title)}</div><div class="code">${esc(c.code)}</div>
         <dl class="meta"><dt>Lecturer</dt><dd>${esc(c.lec)}</dd><dt>Room</dt><dd>${esc(c.room)}</dd><dt>Block</dt><dd>${esc(c.block)}</dd><dt>Group</dt><dd>${esc(c.group)}</dd></dl></article>`;
     });

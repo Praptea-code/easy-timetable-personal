@@ -39,7 +39,9 @@ h1{font-family:'Gaegu',cursive;font-size:36px;color:var(--accent);line-height:1.
 .card.now{border-color:var(--accent);background:var(--pink-bg);box-shadow:3px 4px 0 var(--pink)}
 .time span:first-child{background:var(--accent);color:#fff;border-radius:999px;padding:1px 12px}
 .time{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:19px}
+.pills{display:flex;gap:6px;align-items:center}
 .type{font-size:14px;border:1.5px solid var(--pink);border-radius:999px;padding:0 9px;color:var(--ink);font-weight:400}
+.type.intern{background:#fff3cc;border-color:var(--gold);color:#8a6200;font-weight:700}
 .title{font-family:'Gaegu',cursive;font-weight:700;font-size:24px;line-height:1.15;margin:4px 0 2px}
 .code{color:var(--soft);font-size:15px;margin-bottom:6px}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-size:16px}
